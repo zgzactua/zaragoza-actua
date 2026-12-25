@@ -1,660 +1,392 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administración | Zaragoza Actúa</title>
-    <link rel="stylesheet" href="styles.css">
-
-    <style>
-        .admin-container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        .admin-login {
-            max-width: 420px;
-            margin: 70px auto;
-            padding: 30px;
-            background: #f5ead5;
-            color: #321b1b;
-            border: 2px solid #a77b38;
-            border-radius: 8px;
-        }
-
-        .admin-login input {
-            width: 100%;
-            padding: 12px;
-            margin: 12px 0;
-            box-sizing: border-box;
-        }
-
-        .admin-login button,
-        .admin-card button,
-        .logout-button {
-            padding: 10px 16px;
-            cursor: pointer;
-            border: none;
-            border-radius: 4px;
-        }
-
-        .admin-login button {
-            width: 100%;
-            background: #57252b;
-            color: white;
-        }
-
-        .admin-section {
-            margin: 35px 0;
-        }
-
-        .admin-card {
-            background: #f5ead5;
-            color: #321b1b;
-            border: 1px solid #a77b38;
-            border-radius: 6px;
-            padding: 18px;
-            margin: 15px 0;
-            overflow-wrap: anywhere;
-        }
-
-        .admin-card p {
-            white-space: pre-wrap;
-        }
-
-        .approve-button {
-            background: #315b3c;
-            color: white;
-            margin-right: 8px;
-        }
-
-        .reject-button {
-            background: #852d35;
-            color: white;
-        }
-
-        .logout-button {
-            background: #57252b;
-            color: white;
-        }
-
-        .admin-message {
-            margin: 15px 0;
-            font-weight: bold;
-        }
-
-        [hidden] {
-            display: none !important;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>Administración | Zaragoza Actúa</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .admin-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    .admin-login {
+      max-width: 420px;
+      margin: 70px auto;
+      padding: 30px;
+      background: #f5ead5;
+      color: #321b1b;
+      border: 2px solid #a77b38;
+      border-radius: 8px;
+    }
+    .admin-login input {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      box-sizing: border-box;
+    }
+    .admin-login button,
+    .admin-card button,
+    .logout-button {
+      padding: 10px 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+    }
+    .admin-login button {
+      width: 100%;
+      background: #57252b;
+      color: white;
+    }
+    .admin-login button:disabled {
+      cursor: wait;
+      opacity: .7;
+    }
+    .admin-section { margin: 35px 0; }
+    .admin-card {
+      background: #f5ead5;
+      color: #321b1b;
+      border: 1px solid #a77b38;
+      border-radius: 6px;
+      padding: 18px;
+      margin: 15px 0;
+      overflow-wrap: anywhere;
+    }
+    .admin-card p { white-space: pre-wrap; }
+    .approve-button {
+      background: #315b3c;
+      color: white;
+      margin-right: 8px;
+    }
+    .reject-button {
+      background: #852d35;
+      color: white;
+    }
+    .logout-button {
+      background: #57252b;
+      color: white;
+    }
+    .admin-message {
+      margin: 15px 0;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+    [hidden] { display: none !important; }
+  </style>
 </head>
-
 <body>
+  <header>
+    <div class="brand">
+      <img src="logo-zaragoza-actua.png" alt="Logo de Zaragoza Actúa">
+      <h1>ZARAGOZA ACTÚA</h1>
+      <p>Administración privada</p>
+    </div>
+  </header>
 
-    <header>
-        <div class="brand">
-            <img src="logo-zaragoza-actua.png"
-                 alt="Logo de Zaragoza Actúa">
-            <h1>ZARAGOZA ACTÚA</h1>
-            <p>Administración privada</p>
-        </div>
-    </header>
+  <main class="admin-container">
+    <section id="login-section" class="admin-login">
+      <h2>Acceso privado</h2>
+      <p>Introduce tu contraseña de administración.</p>
+      <form id="login-form" autocomplete="on">
+        <label for="admin-password">Contraseña</label>
+        <input
+          type="password"
+          id="admin-password"
+          name="password"
+          autocomplete="current-password"
+          required
+        >
+        <button id="login-button" type="submit">Iniciar sesión</button>
+      </form>
+      <p id="login-message" class="admin-message" role="alert" aria-live="polite"></p>
+    </section>
 
-    <main class="admin-container">
+    <section id="panel-section" hidden>
+      <h2>Panel de administración</h2>
+      <p>Desde aquí puedes gestionar las publicaciones de Zaragoza Actúa.</p>
+      <button id="logout-button" class="logout-button" type="button">Cerrar sesión</button>
+      <p id="panel-message" class="admin-message" role="status" aria-live="polite"></p>
 
-        <section id="login-section" class="admin-login">
-            <h2>Acceso privado</h2>
-            <p>Introduce tu contraseña de administración.</p>
-
-            <form id="login-form">
-                <label for="admin-password">Contraseña</label>
-                <input
-                    type="password"
-                    id="admin-password"
-                    autocomplete="current-password"
-                    required
-                >
-
-                <button type="submit">Iniciar sesión</button>
-            </form>
-
-            <p id="login-message" class="admin-message"
-               role="alert"></p>
-        </section>
-        
-<section id="panel-section" hidden>
-    <h2>Panel de administración</h2>
-    <p>Desde aquí puedes gestionar las publicaciones de Zaragoza Actúa.</p>
-
-    <button id="logout-button" class="logout-button">
-        Cerrar sesión
-    </button>
-
-    <p id="panel-message" class="admin-message"
-       role="status"></p>
-
-    <section class="admin-section">
+      <section class="admin-section">
         <h2>Publicaciones pendientes de revisión</h2>
-
         <h3>Castings pendientes</h3>
         <div id="castings-list">Cargando...</div>
-
         <h3>Actores pendientes</h3>
         <div id="actores-list">Cargando...</div>
-
         <h3>Talentos pendientes</h3>
         <div id="talentos-list">Cargando...</div>
-    </section>
+      </section>
 
-    <section class="admin-section">
+      <section class="admin-section">
         <h2>Publicaciones aprobadas</h2>
-
         <h3>Castings publicados</h3>
         <div id="castings-aprobados-list">Cargando...</div>
-
         <h3>Actores publicados</h3>
         <div id="actores-aprobados-list">Cargando...</div>
-
         <h3>Talentos publicados</h3>
         <div id="talentos-aprobados-list">Cargando...</div>
+      </section>
     </section>
-</section>
+  </main>
 
-    </main>
+  <script>
+    "use strict";
 
-    <script>
-        const loginSection = document.getElementById("login-section");
-        const panelSection = document.getElementById("panel-section");
-        const loginForm = document.getElementById("login-form");
-        const loginMessage = document.getElementById("login-message");
-        const panelMessage = document.getElementById("panel-message");
-
-        const secciones = [
-            { nombre: "castings", titulo: "casting" },
-            { nombre: "actores", titulo: "perfil de actor" },
-            { nombre: "talentos", titulo: "perfil de talento" }
-        ];
-
-        async function cargarPublicaciones() {
-            panelMessage.textContent = "Cargando publicaciones...";
-
-            try {
-                for (const seccion of secciones) {
-                    const respuesta = await fetch(
-                        `/api/admin/${seccion.nombre}`,
-                        { credentials: "same-origin" }
-                    );
-
-                    if (respuesta.status === 401) {
-                        mostrarLogin();
-                        return;
-                    }
-
-                    if (!respuesta.ok) {
-                        throw new Error("No se pudieron cargar las publicaciones.");
-                    }
-
-                    const datos = await respuesta.json();
-
-                    mostrarPublicaciones(
-                        `${seccion.nombre}-list`,
-                        datos,
-                        seccion.nombre,
-                        seccion.titulo
-                    );
-                }
-
-                panelMessage.textContent =
-                    "Publicaciones cargadas correctamente.";
-
-            } catch (error) {
-                panelMessage.textContent = error.message;
-            }
-        }
-
-        
-function mostrarPublicaciones(contenedorId, datos, tabla, tipo) {
-    async function cambiarEstado(id, estado, tabla, tarjeta, accionPersonalizada = null) {
-    datos.forEach(publicacion => {
-        const tarjeta = document.createElement("article");
-        tarjeta.className = "admin-card";
-
-        Object.entries(publicacion).forEach(([campo, valor]) => {
-            if (campo === "estado" || valor === null || valor === "") {
-                return;
-            }
-
-            const parrafo = document.createElement("p");
-            const etiqueta = document.createElement("strong");
-
-            etiqueta.textContent = campo + ": ";
-            parrafo.appendChild(etiqueta);
-            parrafo.appendChild(document.createTextNode(String(valor)));
-
-            tarjeta.appendChild(parrafo);
-        });
-
-        const estadoTexto = document.createElement("p");
-        estadoTexto.textContent = "Estado: " + publicacion.estado;
-        tarjeta.appendChild(estadoTexto);
-
-        if (publicacion.estado === "pendiente") {
-            const aprobar = document.createElement("button");
-            aprobar.className = "approve-button";
-            aprobar.textContent = "Aprobar";
-
-            aprobar.addEventListener("click", () => {
-                cambiarEstado(publicacion.id, "aprobado", tabla, tarjeta);
-            });
-
-            const rechazar = document.createElement("button");
-            rechazar.className = "reject-button";
-            rechazar.textContent = "Rechazar";
-
-            rechazar.addEventListener("click", () => {
-                cambiarEstado(publicacion.id, "rechazado", tabla, tarjeta);
-            });
-
-            tarjeta.append(aprobar, rechazar);
-
-        } else if (publicacion.estado === "aprobado") {
-            const retirar = document.createElement("button");
-            retirar.className = "reject-button";
-            retirar.textContent = "Retirar publicación";
-
-            retirar.addEventListener("click", () => {
-                cambiarEstado(publicacion.id, "rechazado", tabla, tarjeta, "retirar");
-            });
-
-            tarjeta.appendChild(retirar);
-        }
-
-        contenedor.appendChild(tarjeta);
-    });
-}
-
-            const contenedor = document.getElementById(contenedorId);
-            contenedor.replaceChildren();
-
-            if (!datos.length) {
-                contenedor.textContent = "No hay publicaciones pendientes.";
-                return;
-            }
-
-            datos.forEach(publicacion => {
-                const tarjeta = document.createElement("article");
-                tarjeta.className = "admin-card";
-
-                Object.entries(publicacion).forEach(([campo, valor]) => {
-                    if (campo === "estado" || valor === null || valor === "") {
-                        return;
-                    }
-
-                    const parrafo = document.createElement("p");
-                    const etiqueta = document.createElement("strong");
-
-                    etiqueta.textContent = campo + ": ";
-                    parrafo.appendChild(etiqueta);
-                    parrafo.appendChild(
-                        document.createTextNode(String(valor))
-                    );
-
-                    tarjeta.appendChild(parrafo);
-                });
-
-                const aprobar = document.createElement("button");
-                aprobar.className = "approve-button";
-                aprobar.textContent = "Aprobar";
-
-                aprobar.addEventListener("click", () => {
-                    cambiarEstado(publicacion.id, "aprobado", tabla, tarjeta);
-                });
-
-                const rechazar = document.createElement("button");
-                rechazar.className = "reject-button";
-                rechazar.textContent = "Rechazar";
-
-                rechazar.addEventListener("click", () => {
-                    cambiarEstado(publicacion.id, "rechazado", tabla, tarjeta);
-                });
-
-                tarjeta.appendChild(aprobar);
-                tarjeta.appendChild(rechazar);
-                contenedor.appendChild(tarjeta);
-            });
-        }
-
-       async function cambiarEstado(id, estado, tabla, tarjeta, accionPersonalizada = null) {
-    const accion = accionPersonalizada ||
-        (estado === "aprobado" ? "aprobar" : "rechazar");
-
-    const mensajeConfirmacion = accion === "retirar"
-        ? "¿Seguro que quieres retirar esta publicación de la web? Se conservará en la base de datos."
-        : `¿Seguro que quieres ${accion} esta publicación?`;
-
-    if (!confirm(mensajeConfirmacion)) {
-        return;
-    }
-
-    try {
-        const respuesta = await fetch(`/api/admin/${tabla}`, {
-            method: "PATCH",
-            credentials: "same-origin",
-            headers: {
-                "Content-Type": "application/json"
-
-<script>
     const loginSection = document.getElementById("login-section");
     const panelSection = document.getElementById("panel-section");
     const loginForm = document.getElementById("login-form");
+    const passwordInput = document.getElementById("admin-password");
+    const loginButton = document.getElementById("login-button");
     const loginMessage = document.getElementById("login-message");
     const panelMessage = document.getElementById("panel-message");
 
     const secciones = [
-        { nombre: "castings", titulo: "casting" },
-        { nombre: "actores", titulo: "perfil de actor" },
-        { nombre: "talentos", titulo: "perfil de talento" }
+      { nombre: "castings", titulo: "casting" },
+      { nombre: "actores", titulo: "perfil de actor" },
+      { nombre: "talentos", titulo: "perfil de talento" }
     ];
 
-    async function cargarPublicaciones() {
-        panelMessage.textContent = "Cargando publicaciones...";
-
-        try {
-            for (const seccion of secciones) {
-                const [respuestaPendientes, respuestaAprobadas] =
-                    await Promise.all([
-                        fetch(`/api/admin/${seccion.nombre}`, {
-                            credentials: "same-origin"
-                        }),
-                        fetch(`/api/admin/${seccion.nombre}?estado=aprobado`, {
-                            credentials: "same-origin"
-                        })
-                    ]);
-
-                if (
-                    respuestaPendientes.status === 401 ||
-                    respuestaAprobadas.status === 401
-                ) {
-                    mostrarLogin();
-                    return;
-                }
-
-                if (!respuestaPendientes.ok || !respuestaAprobadas.ok) {
-                    throw new Error(
-                        "No se pudieron cargar las publicaciones."
-                    );
-                }
-
-                const pendientes = await respuestaPendientes.json();
-                const aprobadas = await respuestaAprobadas.json();
-
-                mostrarPublicaciones(
-                    `${seccion.nombre}-list`,
-                    pendientes,
-                    seccion.nombre,
-                    "pendiente"
-                );
-
-                mostrarPublicaciones(
-                    `${seccion.nombre}-aprobados-list`,
-                    aprobadas,
-                    seccion.nombre,
-                    "aprobado"
-                );
-            }
-
-            panelMessage.textContent =
-                "Publicaciones cargadas correctamente.";
-
-        } catch (error) {
-            panelMessage.textContent = error.message;
-        }
+    async function leerRespuesta(respuesta) {
+      const tipo = respuesta.headers.get("content-type") || "";
+      if (!tipo.includes("application/json")) {
+        throw new Error("El servidor ha devuelto una respuesta inesperada. Comprueba el despliegue de la API.");
+      }
+      return respuesta.json();
     }
 
-    function mostrarPublicaciones(contenedorId, datos, tabla, estado) {
-        const contenedor = document.getElementById(contenedorId);
-        contenedor.replaceChildren();
-
-        if (!datos.length) {
-            contenedor.textContent = estado === "pendiente"
-                ? "No hay publicaciones pendientes."
-                : "No hay publicaciones aprobadas.";
-            return;
-        }
-
-        datos.forEach(publicacion => {
-            const tarjeta = document.createElement("article");
-            tarjeta.className = "admin-card";
-
-            Object.entries(publicacion).forEach(([campo, valor]) => {
-                if (
-                    campo === "estado" ||
-                    valor === null ||
-                    valor === ""
-                ) {
-                    return;
-                }
-
-                const parrafo = document.createElement("p");
-                const etiqueta = document.createElement("strong");
-
-                etiqueta.textContent = campo + ": ";
-                parrafo.appendChild(etiqueta);
-                parrafo.appendChild(
-                    document.createTextNode(String(valor))
-                );
-
-                tarjeta.appendChild(parrafo);
-            });
-
-            const estadoTexto = document.createElement("p");
-            estadoTexto.textContent = "Estado: " + publicacion.estado;
-            tarjeta.appendChild(estadoTexto);
-
-            if (estado === "pendiente") {
-                const aprobar = document.createElement("button");
-                aprobar.className = "approve-button";
-                aprobar.textContent = "Aprobar";
-
-                aprobar.addEventListener("click", () => {
-                    cambiarEstado(
-                        publicacion.id,
-                        "aprobado",
-                        tabla,
-                        tarjeta,
-                        "pendiente"
-                    );
-                });
-
-                const rechazar = document.createElement("button");
-                rechazar.className = "reject-button";
-                rechazar.textContent = "Rechazar";
-
-                rechazar.addEventListener("click", () => {
-                    cambiarEstado(
-                        publicacion.id,
-                        "rechazado",
-                        tabla,
-                        tarjeta,
-                        "pendiente"
-                    );
-                });
-
-                tarjeta.append(aprobar, rechazar);
-
-            } else {
-                const retirar = document.createElement("button");
-                retirar.className = "reject-button";
-                retirar.textContent = "Retirar publicación";
-
-                retirar.addEventListener("click", () => {
-                    cambiarEstado(
-                        publicacion.id,
-                        "rechazado",
-                        tabla,
-                        tarjeta,
-                        "aprobado"
-                    );
-                });
-
-                tarjeta.appendChild(retirar);
-            }
-
-            contenedor.appendChild(tarjeta);
-        });
-    }
-
-    async function cambiarEstado(id, nuevoEstado, tabla, tarjeta, estadoActual) {
-        const accion = estadoActual === "aprobado"
-            ? "retirar esta publicación de la web"
-            : nuevoEstado === "aprobado"
-                ? "aprobar esta publicación"
-                : "rechazar esta publicación";
-
-        if (!confirm(`¿Seguro que quieres ${accion}?`)) {
-            return;
-        }
-
-        try {
-            const respuesta = await fetch(`/api/admin/${tabla}`, {
-                method: "PATCH",
-                credentials: "same-origin",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    id,
-                    estado: nuevoEstado,
-                    accion: estadoActual === "aprobado" ? "retirar" : "revisar"
-                })
-            });
-
-            const resultado = await respuesta.json();
-
-            if (!respuesta.ok) {
-                throw new Error(
-                    resultado.error || "No se pudo actualizar la publicación."
-                );
-            }
-
-            tarjeta.remove();
-
-            panelMessage.textContent = estadoActual === "aprobado"
-                ? "Publicación retirada de la web. El registro se conserva."
-                : nuevoEstado === "aprobado"
-                    ? "Publicación aprobada correctamente."
-                    : "Publicación rechazada correctamente.";
-
-            const contenedor = document.getElementById(
-                estadoActual === "aprobado"
-                    ? `${tabla}-aprobados-list`
-                    : `${tabla}-list`
-            );
-
-            if (!contenedor.querySelector(".admin-card")) {
-                contenedor.textContent = estadoActual === "aprobado"
-                    ? "No hay publicaciones aprobadas."
-                    : "No hay publicaciones pendientes.";
-            }
-
-            if (estadoActual === "pendiente" && nuevoEstado === "aprobado") {
-                await cargarPublicaciones();
-            }
-
-        } catch (error) {
-            panelMessage.textContent = error.message;
-        }
+    function mostrarLogin(limpiar = true) {
+      panelSection.hidden = true;
+      loginSection.hidden = false;
+      if (limpiar) passwordInput.value = "";
     }
 
     function mostrarPanel() {
-        loginSection.hidden = true;
-        panelSection.hidden = false;
-        cargarPublicaciones();
+      loginSection.hidden = true;
+      panelSection.hidden = false;
+      cargarPublicaciones();
     }
 
-    function mostrarLogin() {
-        panelSection.hidden = true;
-        loginSection.hidden = false;
-        loginForm.reset();
+    async function comprobarSesion() {
+      try {
+        const respuesta = await fetch("/api/admin/castings", {
+          method: "GET",
+          credentials: "same-origin",
+          cache: "no-store"
+        });
+
+        if (respuesta.ok) {
+          mostrarPanel();
+        } else {
+          mostrarLogin();
+        }
+      } catch (error) {
+        mostrarLogin();
+        loginMessage.textContent = "No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.";
+      }
     }
 
     loginForm.addEventListener("submit", async (evento) => {
-        evento.preventDefault();
+      // Evita el envío HTML tradicional, que recarga la página y borra la contraseña.
+      evento.preventDefault();
+      loginMessage.textContent = "Comprobando contraseña...";
+      loginButton.disabled = true;
 
-        loginMessage.textContent = "Comprobando contraseña...";
-
-        const password = document.getElementById("admin-password").value;
-
-        try {
-            const respuesta = await fetch("/api/admin/login", {
-                method: "POST",
-                credentials: "same-origin",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ password })
-            });
-
-            const resultado = await respuesta.json();
-
-            if (!respuesta.ok) {
-                throw new Error(
-                    resultado.error || "Error al iniciar sesión."
-                );
-            }
-
-            loginForm.reset();
-            loginMessage.textContent = "";
-            mostrarPanel();
-
-        } catch (error) {
-            loginMessage.textContent = error.message;
-        }
-    });
-
-    document.getElementById("logout-button")
-        .addEventListener("click", async () => {
-            try {
-                const respuesta = await fetch("/api/admin/login", {
-                    method: "DELETE",
-                    credentials: "same-origin"
-                });
-
-                if (!respuesta.ok) {
-                    throw new Error("No se pudo cerrar la sesión.");
-                }
-
-                mostrarLogin();
-                loginMessage.textContent = "Has cerrado sesión.";
-
-            } catch (error) {
-                panelMessage.textContent = error.message;
-            }
+      const password = passwordInput.value;
+      try {
+        const respuesta = await fetch("/api/admin/login", {
+          method: "POST",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password })
         });
 
-    async function comprobarSesion() {
-        try {
-            const respuesta = await fetch("/api/admin/castings", {
-                credentials: "same-origin"
-            });
-
-            if (respuesta.ok) {
-                mostrarPanel();
-            } else {
-                mostrarLogin();
-            }
-
-        } catch (error) {
-            mostrarLogin();
-            loginMessage.textContent =
-                "No se pudo conectar con el servidor.";
+        const resultado = await leerRespuesta(respuesta);
+        if (!respuesta.ok) {
+          throw new Error(resultado.error || "No se pudo iniciar sesión.");
         }
+
+        loginForm.reset();
+        loginMessage.textContent = "";
+        mostrarPanel();
+      } catch (error) {
+        // Conserva la contraseña en el campo para que un error no obligue a escribirla otra vez.
+        loginMessage.textContent = error.message || "Error al iniciar sesión.";
+      } finally {
+        loginButton.disabled = false;
+      }
+    });
+
+    async function cargarPublicaciones() {
+      panelMessage.textContent = "Cargando publicaciones...";
+
+      try {
+        for (const seccion of secciones) {
+          const [respuestaPendientes, respuestaAprobadas] = await Promise.all([
+            fetch(`/api/admin/${seccion.nombre}`, {
+              credentials: "same-origin",
+              cache: "no-store"
+            }),
+            fetch(`/api/admin/${seccion.nombre}?estado=aprobado`, {
+              credentials: "same-origin",
+              cache: "no-store"
+            })
+          ]);
+
+          if (respuestaPendientes.status === 401 || respuestaAprobadas.status === 401) {
+            mostrarLogin();
+            loginMessage.textContent = "La sesión ha caducado. Vuelve a iniciar sesión.";
+            return;
+          }
+
+          if (!respuestaPendientes.ok || !respuestaAprobadas.ok) {
+            const fallo = !respuestaPendientes.ok ? respuestaPendientes : respuestaAprobadas;
+            let detalle = "No se pudieron cargar las publicaciones.";
+            try {
+              const datosError = await leerRespuesta(fallo);
+              if (datosError.error) detalle = datosError.error;
+            } catch (_) { /* Se conserva el mensaje genérico. */ }
+            throw new Error(detalle);
+          }
+
+          const pendientes = await leerRespuesta(respuestaPendientes);
+          const aprobadas = await leerRespuesta(respuestaAprobadas);
+          mostrarPublicaciones(`${seccion.nombre}-list`, pendientes, seccion.nombre, "pendiente");
+          mostrarPublicaciones(`${seccion.nombre}-aprobados-list`, aprobadas, seccion.nombre, "aprobado");
+        }
+
+        panelMessage.textContent = "Publicaciones cargadas correctamente.";
+      } catch (error) {
+        panelMessage.textContent = error.message || "Se ha producido un error al cargar las publicaciones.";
+      }
     }
 
-    comprobarSesion();
-</script>
+    function mostrarPublicaciones(contenedorId, datos, tabla, estado) {
+      const contenedor = document.getElementById(contenedorId);
+      contenedor.replaceChildren();
 
+      if (!Array.isArray(datos) || datos.length === 0) {
+        contenedor.textContent = estado === "pendiente"
+          ? "No hay publicaciones pendientes."
+          : "No hay publicaciones aprobadas.";
+        return;
+      }
+
+      datos.forEach((publicacion) => {
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "admin-card";
+
+        Object.entries(publicacion).forEach(([campo, valor]) => {
+          if (campo === "estado" || valor === null || valor === "") return;
+
+          const parrafo = document.createElement("p");
+          const etiqueta = document.createElement("strong");
+          etiqueta.textContent = `${campo}: `;
+          parrafo.appendChild(etiqueta);
+          parrafo.appendChild(document.createTextNode(String(valor)));
+          tarjeta.appendChild(parrafo);
+        });
+
+        const estadoTexto = document.createElement("p");
+        estadoTexto.textContent = `Estado: ${publicacion.estado || estado}`;
+        tarjeta.appendChild(estadoTexto);
+
+        if (estado === "pendiente") {
+          const aprobar = document.createElement("button");
+          aprobar.type = "button";
+          aprobar.className = "approve-button";
+          aprobar.textContent = "Aprobar";
+          aprobar.addEventListener("click", () => {
+            cambiarEstado(publicacion.id, "aprobado", tabla, "pendiente");
+          });
+
+          const rechazar = document.createElement("button");
+          rechazar.type = "button";
+          rechazar.className = "reject-button";
+          rechazar.textContent = "Rechazar";
+          rechazar.addEventListener("click", () => {
+            cambiarEstado(publicacion.id, "rechazado", tabla, "pendiente");
+          });
+
+          tarjeta.append(aprobar, rechazar);
+        } else {
+          const retirar = document.createElement("button");
+          retirar.type = "button";
+          retirar.className = "reject-button";
+          retirar.textContent = "Retirar publicación";
+          retirar.addEventListener("click", () => {
+            cambiarEstado(publicacion.id, "rechazado", tabla, "aprobado");
+          });
+          tarjeta.appendChild(retirar);
+        }
+
+        contenedor.appendChild(tarjeta);
+      });
+    }
+
+    async function cambiarEstado(id, nuevoEstado, tabla, estadoActual) {
+      const accion = estadoActual === "aprobado"
+        ? "retirar esta publicación de la web"
+        : nuevoEstado === "aprobado"
+          ? "aprobar esta publicación"
+          : "rechazar esta publicación";
+
+      if (!window.confirm(`¿Seguro que quieres ${accion}?`)) return;
+
+      try {
+        const respuesta = await fetch(`/api/admin/${tabla}`, {
+          method: "PATCH",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id,
+            estado: nuevoEstado,
+            accion: estadoActual === "aprobado" ? "retirar" : "revisar"
+          })
+        });
+
+        const resultado = await leerRespuesta(respuesta);
+        if (!respuesta.ok) {
+          throw new Error(resultado.error || "No se pudo actualizar la publicación.");
+        }
+
+        panelMessage.textContent = estadoActual === "aprobado"
+          ? "Publicación retirada de la web. El registro se conserva."
+          : nuevoEstado === "aprobado"
+            ? "Publicación aprobada correctamente."
+            : "Publicación rechazada correctamente.";
+
+        await cargarPublicaciones();
+      } catch (error) {
+        panelMessage.textContent = error.message || "No se pudo actualizar la publicación.";
+      }
+    }
+
+    document.getElementById("logout-button").addEventListener("click", async () => {
+      try {
+        const respuesta = await fetch("/api/admin/login", {
+          method: "DELETE",
+          credentials: "same-origin",
+          cache: "no-store"
+        });
+
+        if (!respuesta.ok) {
+          const resultado = await leerRespuesta(respuesta);
+          throw new Error(resultado.error || "No se pudo cerrar la sesión.");
+        }
+
+        mostrarLogin();
+        loginMessage.textContent = "Has cerrado sesión.";
+      } catch (error) {
+        panelMessage.textContent = error.message || "No se pudo cerrar la sesión.";
+      }
+    });
+
+    comprobarSesion();
+  </script>
 </body>
 </html>
